@@ -1,1 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Renderly — C# OpenTK Rendering Library</title>
+  <meta name="description" content="Renderly — A C# library that simplifies rendering with OpenTK." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#7c5cff;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      --max-w:1100px;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background: linear-gradient(180deg,#061025 0%, #071226 55%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:32px 24px;
+      display:flex;
+      justify-content:center;
+    }
+    .container{width:100%;max-width:var(--max-w)}
 
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#00d4ff);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(124,92,255,0.18)}
+    .logo svg{width:26px;height:26px;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.6))}
+    h1.brand-title{font-size:18px;margin:0}
+    .nav-links{display:flex;gap:12px;align-items:center}
+    .nav-links a{color:var(--muted);text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:600}
+    .nav-links a:hover{background:var(--glass);color:#fff}
+
+    .hero{text-align:center;margin-top:60px}
+    .hero h2{font-size:40px;margin-bottom:12px}
+    .hero p{color:var(--muted);max-width:700px;margin:0 auto 24px}
+
+    .tabs{display:flex;justify-content:center;gap:24px;margin-top:40px;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:12px}
+    .tab{cursor:pointer;padding:10px 18px;border-radius:10px;font-weight:600;color:var(--muted)}
+    .tab.active{background:var(--glass);color:white}
+
+    .tab-content{display:none;margin-top:32px}
+    .tab-content.active{display:block;animation:fade 0.3s ease}
+
+    @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+    .download-btns{display:flex;justify-content:center;gap:16px;margin-top:24px}
+    .btn{background:var(--accent);color:white;padding:12px 18px;border-radius:12px;border:0;font-weight:700;cursor:pointer;box-shadow:0 8px 30px rgba(124,92,255,0.18);text-decoration:none;display:inline-block}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);font-weight:600}
+
+    footer{margin-top:60px;text-align:center;color:var(--muted);font-size:13px}
+
+    @media(max-width:560px){
+      .hero h2{font-size:28px}
+      .tabs{flex-direction:column;align-items:center;gap:12px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+            <path d="M3 12C3 7.03 7.03 3 12 3" stroke="white" stroke-opacity="0.95" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 12c0 4.97-4.03 9-9 9" stroke="#fff" stroke-opacity="0.75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Renderly</h1>
+          <div style="font-size:12px;color:var(--muted)">C# OpenTK Rendering Library</div>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="https://github.com/OceanDevs71671/Renderly/" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://discord.gg/ps62UfM5cP" target="_blank" rel="noopener noreferrer">Discord</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h2>Simple, Fast Rendering in C# with OpenTK</h2>
+        <p>Renderly is a modern C# library designed to make rendering in OpenTK simple, fast, and developer-friendly. Perfect for building 3D tools, engines, and visual apps.</p>
+      </section>
+
+      <div class="tabs">
+        <div class="tab active" data-tab="docs">Docs</div>
+        <div class="tab" data-tab="download">Download</div>
+      </div>
+
+      <div class="tab-content active" id="docs">
+        <h3>Documentation</h3>
+        <p>The documentation for Renderly is coming soon. For now, you can access it through our GitHub once it's ready.</p>
+        <div class="download-btns">
+          <a href="#" class="btn" onclick="openDocs()">Open Docs</a>
+        </div>
+      </div>
+
+      <div class="tab-content" id="download">
+        <h3>Download Renderly</h3>
+        <p>You can get the latest version or contribute to the project using the links below.</p>
+        <div class="download-btns">
+          <a href="https://github.com/OceanDevs71671/Renderly/" target="_blank" class="btn">GitHub</a>
+          <a href="https://discord.gg/ps62UfM5cP" target="_blank" class="btn ghost">Discord</a>
+        </div>
+      </div>
+
+      <footer>© <span id="year"></span> Renderly — Open Source C# Rendering Library</footer>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const tabs = document.querySelectorAll('.tab');
+    const contents = document.querySelectorAll('.tab-content');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        contents.forEach(c => c.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+      });
+    });
+
+    function openDocs() {
+      // Placeholder for your future docs link
+      window.open('https://github.com/OceanDevs71671/Renderly/', '_blank', 'noopener');
+    }
+  </script>
+</body>
+</html>
